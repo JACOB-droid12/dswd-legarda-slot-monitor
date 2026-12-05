@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python 3.12 (with pip cache)
         uses: actions/setup-python@v5
@@ -84,4 +86,5 @@ jobs:
           name: debug-screenshot-${{ github.run_id }}-${{ github.run_attempt }}
           path: debug_*.png
           if-no-files-found: ignore
-          retention-days: 7
+          # Use a dedicated account so public-repo failure screenshots avoid personal data.
+          retention-days: 1
